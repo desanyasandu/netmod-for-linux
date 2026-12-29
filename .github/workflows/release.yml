@@ -1,0 +1,53 @@
+# Tests every push. A tag such as v1.0.0 also builds the packages and publishes them.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - run: go vet ./... && go test ./...
+        working-directory: core
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - name: Check that the tag matches the version
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^__version__ = "\(.*\)"/\1/p' gui/netmod_gui/__init__.py)"
+      - name: Get the GeoIP and domain lists
+        run: |
+          mkdir geo && cd geo
+          for f in geoip/releases/latest/download/geoip.dat domain-list-community/releases/latest/download/dlc.dat; do
+            curl -fsSLO "https://github.com/v2fly/$f"
+            curl -fsSLO "https://github.com/v2fly/$f.sha256sum"
+          done
+          sha256sum -c ./*.sha256sum
+      - run: python3 packaging/build.py --arch amd64,arm64 --geo geo
+      - run: sha256sum *.deb *.tar.gz | tee SHA256SUMS.txt
+        working-directory: dist
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "NetMod for Linux ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md dist/*.deb dist/*.tar.gz dist/SHA256SUMS.txt
