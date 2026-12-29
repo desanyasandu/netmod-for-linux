@@ -1,0 +1,4 @@
+dist/
+__pycache__/
+/netmod-core
+/netmod-core.exe

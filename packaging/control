@@ -1,0 +1,16 @@
+Package: netmod-linux
+Version: {version}
+Architecture: {arch}
+Maintainer: NetMod for Linux contributors <noreply@localhost>
+Installed-Size: {size}
+Section: net
+Priority: optional
+Depends: python3 (>= 3.10), python3-pyqt6, python3-pyqt6.qtsvg, libcap2-bin, iproute2, nftables, ca-certificates
+Recommends: network-manager, iw, openvpn, qt6-wayland, fonts-noto-color-emoji, fonts-lklug-sinhala | fonts-noto-core
+Description: VPN client with SSH, Xray and DNS tunnels
+ Connects through SSH (with proxy, payload, TLS/SNI and SlowDNS), VMess,
+ VLESS, Trojan, Shadowsocks, ShadowsocksR, SOCKS, HTTP, WireGuard,
+ Hysteria2, DNSTT and OpenVPN, for the whole system or as a local proxy.
+ Includes host and IP tools and Wi-Fi sharing.
+ .
+ An unofficial rewrite of NetMod Syna for Windows.

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# Stopping the core makes it restore the network by itself.
+if command -v pkill >/dev/null 2>&1; then
+    pkill -TERM -f '^/usr/lib/netmod/netmod-core' || true
+    sleep 1
+fi
+/usr/lib/netmod/netmod-core cleanup || true
+exit 0

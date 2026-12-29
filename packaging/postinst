@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    # Network rights for the core alone; the interface runs as a normal user.
+    setcap cap_net_admin,cap_net_raw,cap_net_bind_service+ep /usr/lib/netmod/netmod-core ||
+        echo "netmod-linux: setcap failed, only the local proxy mode will work" >&2
+fi
+exit 0

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=NetMod for Linux
+GenericName=VPN client
+Comment=SSH, Xray, WireGuard, OpenVPN and DNS tunnels
+Exec=netmod %U
+Icon=netmod-linux
+Terminal=false
+Categories=Network;
+Keywords=vpn;ssh;proxy;v2ray;xray;tunnel;
+StartupWMClass=netmod-linux
+MimeType=application/x-netmod-linux;x-scheme-handler/vmess;x-scheme-handler/vless;x-scheme-handler/trojan;x-scheme-handler/ss;x-scheme-handler/ssr;x-scheme-handler/hysteria2;
